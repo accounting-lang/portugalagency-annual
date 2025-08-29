@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portugal Agency - Annual Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: #f4f7f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 500px;
+  }
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 700;
+    color: #34495e;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+  }
+  .checkbox-group input {
+    width: auto;
+    margin-right: 10px;
+  }
+  .hidden {
+    display: none;
+  }
+  .price {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #e74c3c;
+  }
+  .paypal-btn {
+    margin-top: 25px;
+    display: block;
+    width: 100%;
+    background: #0070ba;
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .paypal-btn:hover {
+    background: #005c99;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>PORTUGAL AGENCY – ANNUAL REPORT</h1>
+    <form id="agencyForm" target="_blank" action="https://www.paypal.com/cgi-bin/webscr" method="post">
+      <label>Nome completo</label>
+      <input type="text" name="nome" required>
+
+      <label>E-mail</label>
+      <input type="email" name="email" required>
+
+      <label>Nome da empresa</label>
+      <input type="text" name="empresa" required>
+
+      <label>Endereço atual da empresa</label>
+      <textarea name="endereco" required></textarea>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="alterou" name="alterou">
+        <label for="alterou">Alterou o endereço da empresa? (+$25)</label>
+      </div>
+
+      <div id="novoEnderecoDiv" class="hidden">
+        <label>Novo endereço da empresa</label>
+        <textarea name="novoEndereco"></textarea>
+      </div>
+
+      <div class="price" id="preco">Valor total: $150</div>
+
+      <!-- PayPal hidden inputs -->
+      <input type="hidden" name="cmd" value="_xclick">
+      <input type="hidden" name="business" value="SEU_EMAIL_PAYPAL">
+      <input type="hidden" name="item_name" value="Annual Report Portugal Agency">
+      <input type="hidden" name="amount" id="paypalAmount" value="150.00">
+      <input type="hidden" name="currency_code" value="USD">
+
+      <button type="submit" class="paypal-btn">Pagar com Cartão / PayPal</button>
+    </form>
+  </div>
+
+<script>
+  const checkbox = document.getElementById('alterou');
+  const novoEnderecoDiv = document.getElementById('novoEnderecoDiv');
+  const precoDiv = document.getElementById('preco');
+  const paypalAmount = document.getElementById('paypalAmount');
+
+  checkbox.addEventListener('change', () => {
+    if (checkbox.checked) {
+      novoEnderecoDiv.classList.remove('hidden');
+      precoDiv.textContent = 'Valor total: $175';
+      paypalAmount.value = '175.00';
+    } else {
+      novoEnderecoDiv.classList.add('hidden');
+      precoDiv.textContent = 'Valor total: $150';
+      paypalAmount.value = '150.00';
+    }
+  });
+</script>
+</body>
+</html>
